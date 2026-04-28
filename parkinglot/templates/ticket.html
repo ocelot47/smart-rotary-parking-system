@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Thông tin vé gửi xe</title>
+    <style>
+        body { font-family: "Segoe UI", Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 20px; }
+        .card { max-width: 520px; margin: auto; background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        h1 { margin-top: 0; color: #2c3e50; }
+        .row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee; }
+        .row:last-child { border-bottom: none; }
+        .label { color: #7f8c8d; }
+        .value { font-weight: 600; }
+        .fee { font-size: 20px; color: #e67e22; font-weight: bold; text-align: center; margin: 16px 0; }
+        button { width: 100%; padding: 12px; background: #27ae60; color: #fff; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; }
+        button:hover { background: #1f9a52; }
+        #result { margin-top: 10px; text-align: center; color: #2c3e50; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Vé gửi xe</h1>
+        <div class="row"><div class="label">Biển số</div><div class="value">{{ plate }}</div></div>
+        <div class="row"><div class="label">Thời gian vào</div><div class="value">{{ entry_time }}</div></div>
+        <div class="row"><div class="label">Vị trí</div><div class="value">{{ floor }} - {{ slot }}</div></div>
+        <div class="fee">Phí tạm tính: {{ fee }} đ</div>
+        <button onclick="pickup()">Lấy xe</button>
+        <div id="result"></div>
+    </div>
+    <script>
+        async function pickup() {
+            const res = await fetch("/pickup/{{ ticket_id }}", {method: "POST"});
+            const data = await res.json();
+            document.getElementById("result").innerText = data.message || JSON.stringify(data);
+        }
+    </script>
+</body>
+</html>

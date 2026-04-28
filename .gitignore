@@ -15,6 +15,10 @@ venv/
 *.db
 *.log
 
+# Secrets
+*.env
+parkinglot/firebase/*.json
+
 # ML weights and binaries
 *.pt
 *.onnx

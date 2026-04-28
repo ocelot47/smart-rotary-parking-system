@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ thống Quản lý Bãi Đỗ Xe</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #e0eafc, #cfdef3);
+            color: #2c3e50;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        header {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #007cf0, #00dfd8);
+            color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+            margin-bottom: 30px;
+        }
+        header h1 { font-size: 3em; font-weight: 700; margin-bottom: 10px; }
+        header p { font-size: 1.2em; opacity: 0.95; }
+        .container { max-width: 1200px; margin: auto; display: flex; flex-direction: column; gap: 30px; }
+        #vehicleTable {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            font-size: 0.95em;
+        }
+        #vehicleTable thead {
+            background: #00c9a7;
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        #vehicleTable th, #vehicleTable td {
+            padding: 16px 20px;
+            text-align: center;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        #vehicleTable tbody tr:hover { background: #f8f9fa; transition: background 0.3s ease; }
+        #vehicleTable tr:last-child td { border-bottom: none; }
+        .status-parked { color: #e74c3c; font-weight: bold; }
+        .status-left { color: #27ae60; font-weight: bold; }
+        .controls { display: flex; justify-content: center; gap: 15px; margin-top: 10px; }
+        .btn {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #2980b9, #6dd5fa);
+            color: white; border: none; border-radius: 30px;
+            font-size: 1em; cursor: pointer;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+        }
+        .btn:hover { transform: translateY(-3px); background: linear-gradient(135deg, #3498db, #2980b9); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2); }
+        @media (max-width: 768px) {
+            header h1 { font-size: 2em; }
+            #vehicleTable th, #vehicleTable td { padding: 10px; font-size: 0.85em; }
+            .btn { font-size: 0.9em; padding: 10px 20px; }
+            .container { padding: 0 10px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Hệ Thống Quản Lý Bãi Đỗ Xe</h1>
+        <p>IP Server: {{ ip }}</p>
+    </header>
+
+    <div class="container">
+        <table id="vehicleTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Biển Số</th>
+                    <th>Thời Gian Vào</th>
+                    <th>Thời Gian Ra</th>
+                    <th>Trạng Thái</th>
+                </tr>
+            </thead>
+            <tbody id="vehicleList">
+                {% if vehicles %}
+                {% for v in vehicles %}
+                <tr>
+                    <td>{{ v.get("id", "-") }}</td>
+                    <td>{{ v.get("number", "-") }}</td>
+                    <td>{{ v.get("entryTime", "-") }}</td>
+                    <td>{{ v.get("exitTime", "-") }}</td>
+                    <td class="{{ 'status-parked' if v.get('parked') else 'status-left' }}">
+                        {{ 'Đang đỗ' if v.get('parked') else 'Đã rời' }}
+                    </td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr><td colspan="5" style="text-align:center;">Chưa có dữ liệu</td></tr>
+                {% endif %}
+            </tbody>
+        </table>
+
+        <div class="controls">
+            <button class="btn" onclick="location.reload()">Làm mới</button>
+        </div>
+    </div>
+</body>
+</html>

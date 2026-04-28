@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cài Đặt Hệ Thống - Bãi Đỗ Xe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="admin-page">
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-car"></i>
+                <h2>Smart Parking - Admin Setup</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="/">Trang chủ</a></li>
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/admin/setup">Cài đặt</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>Cài Đặt Hệ Thống Bãi Đỗ Xe</h1>
+
+        <div class="admin-tabs">
+            <button class="tab-button active" onclick="switchTab('general')">
+                <i class="fas fa-cog"></i> Cài Đặt Chung
+            </button>
+            <button class="tab-button" onclick="switchTab('cameras')">
+                <i class="fas fa-camera"></i> Camera
+            </button>
+            <button class="tab-button" onclick="switchTab('lifts')">
+                <i class="fas fa-elevator"></i> Lift
+            </button>
+            <button class="tab-button" onclick="switchTab('floors')">
+                <i class="fas fa-building"></i> Tầng
+            </button>
+            <button class="tab-button" onclick="switchTab('detection')">
+                <i class="fas fa-brain"></i> Nhận Diện
+            </button>
+        </div>
+
+        <!-- Tab 1: Cài Đặt Chung -->
+        <section id="general" class="tab-content active">
+            <div class="card">
+                <h2>Cài Đặt Bãi Đỗ Xe</h2>
+                <form id="generalConfigForm">
+                    <div class="form-group">
+                        <label>Tên Bãi Đỗ:</label>
+                        <input type="text" id="parkingName" placeholder="Ví dụ: Bãi Đỗ Xe ABC" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Số Tầng:</label>
+                        <input type="number" id="totalFloors" min="1" max="10" value="3" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Slot Mỗi Tầng (cách nhau bằng dấu ,):</label>
+                        <input type="text" id="slotsPerFloor" placeholder="Ví dụ: 0,5,5" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Lưu Cài Đặt</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Tab 2: Camera -->
+        <section id="cameras" class="tab-content">
+            <div class="card">
+                <h2>Quản Lý Camera</h2>
+                
+                <div class="form-section">
+                    <h3>Thêm Camera</h3>
+                    <form id="cameraForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Camera ID:</label>
+                                <input type="text" id="cameraId" placeholder="camera_0" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Tên Camera:</label>
+                                <input type="text" id="cameraName" placeholder="Webcam Tầng 2" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Vị Trí:</label>
+                                <input type="text" id="cameraLocation" placeholder="Tầng 2, Góc A">
+                            </div>
+                            <div class="form-group">
+                                <label>Loại Camera:</label>
+                                <select id="cameraType">
+                                    <option value="usb">USB Webcam</option>
+                                    <option value="ip">IP Camera</option>
+                                    <option value="rtsp">RTSP Stream</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Stream URL (nếu IP/RTSP):</label>
+                            <input type="text" id="streamUrl" placeholder="http://192.168.1.100:8080/video">
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Thêm Camera</button>
+                    </form>
+                </div>
+
+                <div class="cameras-list">
+                    <h3>Danh Sách Camera</h3>
+                    <div id="camerasList">
+                        <!-- Động tạo -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 3: Lift -->
+        <section id="lifts" class="tab-content">
+            <div class="card">
+                <h2>Cấu Hình Lift</h2>
+                
+                <form id="liftForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tầng:</label>
+                            <select id="liftFloor" required>
+                                <option value="">-- Chọn tầng --</option>
+                                <option value="2">Tầng 2</option>
+                                <option value="3">Tầng 3</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>IP Address:</label>
+                            <input type="text" id="liftIp" placeholder="192.168.1.100" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Port:</label>
+                            <input type="number" id="liftPort" value="80" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Thêm Lift</button>
+                </form>
+
+                <div class="lifts-list" id="liftsList">
+                    <h3>Danh Sách Lift</h3>
+                    <!-- Động tạo -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Tab 4: Tầng -->
+        <section id="floors" class="tab-content">
+            <div class="card">
+                <h2>Cấu Hình Tầng</h2>
+                <p>Cài đặt số bước stepper để lên từng tầng và vị trí slot</p>
+                
+                <form id="floorConfigForm">
+                    <div class="form-group">
+                        <label>Tầng:</label>
+                        <select id="floorSelect" required>
+                            <option value="">-- Chọn tầng --</option>
+                            <option value="2">Tầng 2</option>
+                            <option value="3">Tầng 3</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Số Bước Để Lên Tầng (microsteps):</label>
+                        <input type="number" id="floorSteps" placeholder="2000" min="0" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Cấu Hình Vị Trí Slot (JSON):</label>
+                        <textarea id="slotPositions" rows="6" placeholder='{"1": 500, "2": 1000, "3": 1500, "4": 2000, "5": 2500}'></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Lưu Cấu Hình Tầng</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Tab 5: Nhận Diện -->
+        <section id="detection" class="tab-content">
+            <div class="card">
+                <h2>Cài Đặt Nhận Diện Biển Số</h2>
+                
+                <div class="form-section">
+                    <h3>Khởi Động Detection</h3>
+                    <div class="form-group">
+                        <label>Đường Dẫn Weights (YOLOv8):</label>
+                        <input type="text" id="weightsPath" placeholder="../train2/weights/best.pt" value="../train2/weights/best.pt">
+                    </div>
+
+                    <button onclick="startDetection()" class="btn btn-primary">
+                        <i class="fas fa-play"></i> Bắt Đầu Nhận Diện
+                    </button>
+                    <button onclick="stopDetection()" class="btn btn-secondary">
+                        <i class="fas fa-stop"></i> Dừng Nhận Diện
+                    </button>
+                </div>
+
+                <div class="detection-status" id="detectionStatus">
+                    <h3>Trạng Thái Nhận Diện</h3>
+                    <p id="statusText">Chưa khởi động</p>
+                </div>
+
+                <div class="detection-preview">
+                    <h3>Preview Camera</h3>
+                    <div class="preview-placeholder" id="previewBox">
+                        <p>Khởi động nhận diện để xem preview</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/admin_setup.js') }}"></script>
+</body>
+</html>
