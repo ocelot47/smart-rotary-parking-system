@@ -1,0 +1,37 @@
+# Python cache
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+venv/
+.venv/
+**/venv/
+**/.venv/
+
+# Local databases and logs
+*.db
+*.log
+
+# ML weights and binaries
+*.pt
+*.onnx
+*.dll
+*.so
+
+# Large training/data artifacts
+code/datatrain/
+code/train2/
+parkinglot/plate/
+parkinglot/train/
+parkinglot/train2/
+parkinglot/train2 copy/
+parkinglot/qrcodes/
+parkinglot/assets/loading.gif
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
